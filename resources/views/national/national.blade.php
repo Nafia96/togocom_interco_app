@@ -4,82 +4,285 @@
 
 @section('content')
 
-    <section class="section">
-        <div class="row">
-            <div class="col-lg-4 col-md-4 col-sm-12">
-                <div class="card card-statistic-2">
-                    <div class="card-icon shadow-primary bg-cyan">
-                        <i class="fas fa-hiking"></i>
-                    </div>
-                    <div class="card-wrap">
+    <style>
+        .national-dashboard {
+            padding: clamp(1rem, 2.5vw, 2rem);
+            background: #f5f7fb;
+            border-radius: 1rem;
+        }
 
-                        <div class="card-body pull-right">
-                            TOGOTELECOM
-                        </div>
-                    </div>
+        .national-dashboard-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding: clamp(1.25rem, 3vw, 2rem);
+            color: #fff;
+            background: linear-gradient(120deg, #133272 0%, #1c4385 100%);
+            border-bottom: 5px solid #ffd100;
+            border-radius: .9rem;
+            box-shadow: 0 8px 22px rgba(19, 50, 114, .16);
+        }
 
-                    <br>
+        .national-dashboard-header h3 {
+            color: #fff;
+            font-weight: 700;
+            font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+        }
 
-                    <div style="font-size: 140%" class="card-body pull-center">
-                        <br>
-                        Mesures: <br>
-                        <p style="white-space: nowrap;"><span>
-                                0000
-                            </span></p>
+        .national-dashboard-eyebrow {
+            margin-bottom: .35rem;
+            color: #ffd100;
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
 
-                    </div>
+        .national-dashboard-description {
+            color: rgba(255, 255, 255, .82);
+        }
 
+        .national-dashboard-logo-wrap {
+            display: grid;
+            width: clamp(4.5rem, 10vw, 7rem);
+            height: clamp(4.5rem, 10vw, 7rem);
+            flex: 0 0 auto;
+            place-items: center;
+            padding: .5rem;
+            background: #fff;
+            border: 3px solid #ffd100;
+            border-radius: 1rem;
+        }
 
+        .national-dashboard-logo {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
 
+        .national-dashboard-section + .national-dashboard-section {
+            margin-top: 2rem;
+        }
 
-                </div>
+        .national-dashboard-section-title {
+            display: flex;
+            align-items: center;
+            gap: .65rem;
+            margin-bottom: 1rem;
+            color: #27364b;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .national-dashboard-section-title i {
+            color: #133272;
+        }
+
+        .national-chart-card {
+            padding: clamp(1rem, 2vw, 1.5rem);
+            background: #fff;
+            border: 1px solid #e8edf5;
+            border-top: 3px solid #ffd100;
+            border-radius: .85rem;
+            box-shadow: 0 5px 18px rgba(27, 47, 86, .06);
+        }
+
+        .national-chart-container {
+            width: 100%;
+            min-height: 300px;
+        }
+
+        .national-metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: 1rem;
+        }
+
+        .national-metric-card {
+            --metric-color: #133272;
+            position: relative;
+            display: flex;
+            min-width: 0;
+            min-height: 148px;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid #e8edf5;
+            border-left: 4px solid #ffd100;
+            border-radius: .85rem;
+            box-shadow: 0 5px 18px rgba(27, 47, 86, .06);
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+
+        .national-metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 24px rgba(27, 47, 86, .11);
+        }
+
+        .national-metric-card--pending {
+            border-top: 3px solid #133272;
+            background: linear-gradient(135deg, #fff 0%, #fffdf2 100%);
+        }
+
+        .national-metric-icon {
+            display: grid;
+            width: 3rem;
+            height: 3rem;
+            flex: 0 0 3rem;
+            place-items: center;
+            color: var(--metric-color);
+            background: #edf2f8;
+            border-radius: .9rem;
+            font-size: 1.15rem;
+        }
+
+        .national-metric-content {
+            min-width: 0;
+        }
+
+        .national-metric-icon { background: #fff5c7; }
+
+        .national-metric-operator {
+            margin-bottom: .35rem;
+            color: #68758a;
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .07em;
+            text-transform: uppercase;
+        }
+
+        .national-metric-value {
+            margin: 0;
+            color: #1d2b42;
+            font-size: clamp(1.65rem, 3vw, 2.1rem);
+            font-weight: 700;
+            line-height: 1.1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .national-metric-label {
+            display: block;
+            margin-top: .35rem;
+            color: #758197;
+            font-size: .85rem;
+        }
+
+        @media (max-width: 575.98px) {
+            .national-dashboard {
+                padding: 1rem;
+            }
+
+            .national-dashboard-header {
+                margin-bottom: 1.5rem;
+            }
+
+            .national-dashboard-header {
+                align-items: flex-start;
+                gap: .75rem;
+            }
+
+            .national-dashboard-logo-wrap {
+                width: 4rem;
+                height: 4rem;
+                border-radius: .75rem;
+            }
+
+            .national-dashboard-section + .national-dashboard-section {
+                margin-top: 1.5rem;
+            }
+
+            .national-metric-card {
+                min-height: 124px;
+                padding: 1rem;
+            }
+        }
+    </style>
+
+    <section class="section national-dashboard">
+        <header class="national-dashboard-header">
+            <div>
+                <div class="national-dashboard-eyebrow">Interconnexion nationale</div>
+                <h3 class="mb-1">Suivi des mesures nationales</h3>
+                <p class="national-dashboard-description mb-0">Vue d’ensemble des mesures enregistrées et de leur état de validation.</p>
             </div>
-            <div class="col-lg-4 col-md-4 col-sm-12">
-                <div class="card card-statistic-2">
-                    <div class="card-icon shadow-primary bg-purple">
-                        <i class="fas fa-drafting-compass"></i>
-                    </div>
-                    <div class="card-wrap">
-
-                        <div class="card-body pull-right">
-                            TOGOCOCEL
-                        </div>
-                    </div>
-                    <br>
-                    <div style="font-size: 140%" class="card-body pull-center">
-                        <br>
-                        Mesures: <br>
-                        <p style="white-space: nowrap;"><span>
-                                0000
-                            </span></p>
-
-                    </div>
-                </div>
+            <div class="national-dashboard-logo-wrap">
+                <img class="national-dashboard-logo" src="{{ asset('assets/img/logo.png') }}" alt="Logo YAS">
             </div>
-            <div class="col-lg-4 col-md-4 col-sm-12">
-                <div class="card card-statistic-2">
-                    <div class="card-icon shadow-primary bg-green">
-                        <i class="fas fa-dollar-sign"></i>
-                    </div>
-                    <div class="card-wrap">
-                        <div class="card-body pull-right">
-                            MOOV
+        </header>
+
+        <div class="national-dashboard-section">
+            <h5 class="national-dashboard-section-title">
+                <i class="fas fa-chart-bar" aria-hidden="true"></i>
+                <span>Mesures enregistrées</span>
+            </h5>
+            <div class="national-metrics-grid">
+                @foreach ([
+                    'tgt' => ['name' => 'TOGOTELECOM', 'icon' => 'fa-broadcast-tower'],
+                    'tgc' => ['name' => 'TOGOCEL', 'icon' => 'fa-drafting-compass'],
+                    'mat' => ['name' => 'MOOV', 'icon' => 'fa-signal'],
+                ] as $operatorKey => $details)
+                    <article class="national-metric-card national-metric-card--{{ $operatorKey }}">
+                        <div class="national-metric-icon" aria-hidden="true">
+                            <i class="fas {{ $details['icon'] }}"></i>
                         </div>
-                    </div>
-
-                    <br>
-                    <div style="font-size: 140%" class="card-body pull-center">
-                        <br>
-                        Mesures: <br>
-                        <p style="white-space: nowrap;"><span>
-                                0000
-                            </span></p>
-
-                    </div>
-                </div>
+                        <div class="national-metric-content">
+                            <div class="national-metric-operator">{{ $details['name'] }}</div>
+                            <p class="national-metric-value">{{ number_format($measureCounts[$operatorKey], 0, ',', ' ') }}</p>
+                            <small class="national-metric-label">mesures enregistrées</small>
+                        </div>
+                    </article>
+                @endforeach
             </div>
         </div>
 
+        <div class="national-dashboard-section">
+            <h5 class="national-dashboard-section-title">
+                <i class="fas fa-clipboard-check" aria-hidden="true"></i>
+                <span>Suivi des validations</span>
+            </h5>
+            <div class="national-metrics-grid">
+                @foreach ([
+                    'tgt' => ['name' => 'TOGOTELECOM', 'icon' => 'fa-broadcast-tower'],
+                    'tgc' => ['name' => 'TOGOCEL', 'icon' => 'fa-drafting-compass'],
+                    'mat' => ['name' => 'MOOV', 'icon' => 'fa-signal'],
+                ] as $operatorKey => $details)
+                    <article class="national-metric-card national-metric-card--pending national-metric-card--{{ $operatorKey }}">
+                        <div class="national-metric-icon" aria-hidden="true">
+                            <i class="fas {{ $details['icon'] }}"></i>
+                        </div>
+                        <div class="national-metric-content">
+                            <div class="national-metric-operator">{{ $details['name'] }}</div>
+                            <p class="national-metric-value">{{ number_format($pendingMeasureCounts[$operatorKey], 0, ',', ' ') }}</p>
+                            <small class="national-metric-label">mesures à valider</small>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+
+        <div class="national-dashboard-section">
+            <h5 class="national-dashboard-section-title">
+                <i class="fas fa-chart-line" aria-hidden="true"></i>
+                <span>Évolution mensuelle des mesures — {{ $currentYear }}</span>
+            </h5>
+            <div class="national-chart-card">
+                @if (array_sum($monthlyMeasureCounts['tgt']) + array_sum($monthlyMeasureCounts['tgc']) + array_sum($monthlyMeasureCounts['mat']) === 0)
+                    <div class="d-flex flex-column align-items-center justify-content-center text-center text-muted py-5">
+                        <i class="fas fa-chart-bar mb-3" style="font-size: 2rem;" aria-hidden="true"></i>
+                        <p class="mb-1">Aucune mesure enregistrée pour {{ $currentYear }}.</p>
+                        <small>Le graphique apparaîtra dès que des mesures seront saisies.</small>
+                    </div>
+                @else
+                    <div id="nationalMeasuresChart" class="national-chart-container"
+                        role="img" aria-label="Nombre mensuel de mesures nationales enregistrées par opérateur en {{ $currentYear }}"></div>
+                @endif
+            </div>
+        </div>
     </section>
     <div class="settingSidebar">
         <a href="javascript:void(0)" class="settingPanelToggle"> <i class="fa fa-spin fa-cog"></i>
@@ -180,4 +383,70 @@
 
 
 
+@endsection
+
+@section('script')
+    @if (array_sum($monthlyMeasureCounts['tgt']) + array_sum($monthlyMeasureCounts['tgc']) + array_sum($monthlyMeasureCounts['mat']) > 0)
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const chart = new ApexCharts(document.querySelector('#nationalMeasuresChart'), {
+                    series: [
+                        { name: 'TOGOTELECOM', data: @json($monthlyMeasureCounts['tgt']) },
+                        { name: 'TOGOCEL', data: @json($monthlyMeasureCounts['tgc']) },
+                        { name: 'MOOV', data: @json($monthlyMeasureCounts['mat']) }
+                    ],
+                    chart: {
+                        type: 'bar',
+                        height: 330,
+                        toolbar: { show: false },
+                        fontFamily: 'inherit'
+                    },
+                    colors: ['#133272', '#ffd100', '#405a91'],
+                    plotOptions: {
+                        bar: {
+                            horizontal: false,
+                            columnWidth: '48%',
+                            borderRadius: 4
+                        }
+                    },
+                    dataLabels: { enabled: false },
+                    stroke: { show: true, width: 2, colors: ['transparent'] },
+                    xaxis: {
+                        categories: @json($monthLabels),
+                        labels: { style: { colors: '#758197' } }
+                    },
+                    yaxis: {
+                        min: 0,
+                        forceNiceScale: true,
+                        decimalsInFloat: 0,
+                        title: { text: 'Nombre de mesures' },
+                        labels: {
+                            formatter: function (value) {
+                                return Math.round(value);
+                            }
+                        }
+                    },
+                    legend: { position: 'bottom', horizontalAlign: 'center' },
+                    grid: { borderColor: '#edf1f7', strokeDashArray: 4 },
+                    tooltip: {
+                        y: {
+                            formatter: function (value) {
+                                return value + (value === 1 ? ' mesure' : ' mesures');
+                            }
+                        }
+                    },
+                    responsive: [{
+                        breakpoint: 576,
+                        options: {
+                            chart: { height: 300 },
+                            plotOptions: { bar: { columnWidth: '58%' } },
+                            legend: { fontSize: '11px' }
+                        }
+                    }]
+                });
+
+                chart.render();
+            });
+        </script>
+    @endif
 @endsection

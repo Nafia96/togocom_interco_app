@@ -10,6 +10,7 @@ use App\Models\Invoice;
 use App\Models\Journal;
 use App\Models\Rcredit;
 use App\Models\Operator;
+use App\Models\Measure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Cache;
@@ -50,7 +51,7 @@ class HomeController extends Controller
                             return redirect('lunchpadb');
                         } else {
 
-                            return redirect('lunchpade');
+                            return redirect('launchpad');
                         }
                     } else {
 
@@ -445,7 +446,73 @@ class HomeController extends Controller
         //dd(session('id'));
         if (session('id') != null) {
 
-            return view('national.national');
+            $directionVariants = static function (string $direction): array {
+                $variants = [$direction];
+
+                foreach (['->', '-', '_', ' ', '/'] as $separator) {
+                    $variants[] = str_replace('->', $separator, $direction);
+                }
+
+                $variants[] = str_replace('->', '', $direction);
+
+                return array_values(array_unique($variants));
+            };
+
+            $operatorDirections = [
+                'tgt' => ['TGT->TGC', 'TGT->MAT'],
+                'tgc' => ['TGC->TGT', 'TGC->MAT'],
+                'mat' => ['MAT->TGT', 'MAT->TGC'],
+            ];
+
+            $measureCounts = [];
+            $pendingMeasureCounts = [];
+            $currentYear = date('Y');
+            $monthlyMeasureCounts = array_fill_keys(
+                array_keys($operatorDirections),
+                array_fill(0, 12, 0)
+            );
+            $operatorByDirection = [];
+
+            foreach ($operatorDirections as $operator => $directions) {
+                $variants = array_merge(...array_map($directionVariants, $directions));
+                $query = Measure::whereIn('direction', $variants);
+
+                $measureCounts[$operator] = (clone $query)->count();
+                $pendingMeasureCounts[$operator] = (clone $query)
+                    ->whereNull('traffic_validated')
+                    ->count();
+
+                foreach ($variants as $variant) {
+                    $operatorByDirection[$variant] = $operator;
+                }
+            }
+
+            $currentYearMeasures = Measure::query()
+                ->select(['period', 'direction'])
+                ->where('period', 'like', $currentYear . '-%')
+                ->get();
+
+            foreach ($currentYearMeasures as $measure) {
+                $operator = $operatorByDirection[$measure->direction] ?? null;
+                $month = (int) substr((string) $measure->period, 5, 2);
+
+                if ($operator !== null && $month >= 1 && $month <= 12) {
+                    $monthlyMeasureCounts[$operator][$month - 1]++;
+                }
+            }
+
+            $monthLabels = [
+                'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
+                'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre',
+            ];
+
+            return view('national.national', compact(
+                'measureCounts',
+                'pendingMeasureCounts',
+                'currentYear',
+                'monthlyMeasureCounts',
+                'monthLabels'
+            ));
         }
 
         return view('index');

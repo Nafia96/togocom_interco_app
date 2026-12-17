@@ -15,7 +15,7 @@
 
 
             <li class="breadcrumb-item " aria-current="page"><i class="fas fa-list"></i> Situation de :
-                TOGOTELECOM VERS TOGOCOCEL</li>
+                TOGOTELECOM VERS TOGOCEL</li>
 
 
             <div class="d-flex justify-content-end container-fluid mt-n3">
@@ -103,7 +103,7 @@
 
             <div class="card-wrap">
                 <div class="card-header">
-                    <h4 class="pull-left" style="color:#ec1f28; font-weight: bold; ">MESURE DE TOGOCOCEL
+                    <h4 class="pull-left" style="color:#ec1f28; font-weight: bold; ">MESURE DE TOGOCEL
                     </h4>
                 </div>
                 <div style="font-size: 140%" class="  card-body pull-center">

@@ -99,7 +99,7 @@
                             <th class="recherche">Code</th>
 
                     
-                            <th class="recherche">Mise à jours</th>
+                            <th class="recherche">Mise à jour</th>
                             <th>Action</th>
                         </tr>
                     </thead>

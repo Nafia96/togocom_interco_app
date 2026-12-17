@@ -193,7 +193,7 @@
                         <li class="menu-header">Menu principal</li>
                         <li class="dropdown">
 
-                            <a href="{{ url('/lunchpade') }}" class="nav-link"><i
+                            <a href="{{ route('lunchepade') }}" class="nav-link"><i
                                     data-feather="home"></i><span>Launchpad</span></a>
 
 

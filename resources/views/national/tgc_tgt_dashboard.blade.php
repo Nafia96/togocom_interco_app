@@ -9,7 +9,7 @@
 @section('breadcrumb')
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item" aria-current="page"><i class="fas fa-list"></i> Situation de : TOGOCOCEL VERS TOGOTELECOM</li>
+            <li class="breadcrumb-item" aria-current="page"><i class="fas fa-list"></i> Situation de : TOGOCEL VERS TOGOTELECOM</li>
 
             <div class="d-flex justify-content-end container-fluid mt-n3">
                 @if (getUserType()->type_user == 3 || getUserType()->type_user == 2)
@@ -28,7 +28,7 @@
         <div class="card card-statistic-2">
             <div class="card-wrap">
                 <div class="card-header">
-                    <h4 class="pull-left" style="color:#ec1f28; font-weight: bold;">MESURES DE TOGOCOCEL</h4>
+                    <h4 class="pull-left" style="color:#ec1f28; font-weight: bold;">MESURES DE TOGOCEL</h4>
                 </div>
                 <div style="font-size: 140%" class="card-body pull-center">
                     <br>

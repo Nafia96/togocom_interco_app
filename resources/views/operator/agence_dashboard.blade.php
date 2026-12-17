@@ -222,7 +222,7 @@
                                     <th class="recherche">Type d'opération</th>
                                     <th class="recherche">Entre</th>
                                     <th class="recherche">Sortie</th>
-                                    <th class="recherche">Bénefice</th>
+                                    <th class="recherche">Bénéfice</th>
                                     <th class="recherche">Nouveau solde </th>
 
                                     <th >Action</th>

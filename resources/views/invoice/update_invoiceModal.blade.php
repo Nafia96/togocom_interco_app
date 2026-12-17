@@ -7,7 +7,7 @@
                 <div class="row container-fluid mt-3 ">
                     <div class="mt-3 col-12 text-center  m-auto">
                         <h6 class="modal-title" style="background-color:#03a04f; color: aliceblue ; "
-                            id="myLargeModalLabel">MISE A JOURS D'UNE FACTURATION DE {{ $resum->operator->name }} A TOGOCOM  </h6>
+                            id="myLargeModalLabel">MISE À JOUR D'UNE FACTURATION DE {{ $resum->operator->name }} À TOGOCOM  </h6>
                     </div>
                 </div>
 
@@ -41,20 +41,20 @@
                             <div class="form-row">
 
                                 <div class="form-group col-md-4">
-                                    <label>Periode de facturation:</label>
+                                    <label>Période de facturation :</label>
                                     <input disabled class="form-control" type="month" id="start" name="period" min="2020-01" value="{{$resum->period}}" />
                                 </div>
 
 
 
                                 <div class="form-group col-md-4">
-                                    <label>Date facturé :</label>
+                                    <label>Date de facturation :</label>
                                     <input disabled name="invoice_date" value="{{$resum->operation2->invoice->invoice_date}}" type="text" class="form-control datepicker">
                                 </div>
 
 
                                 <div class="form-group col-md-4">
-                                    <label for="inputEmail4">Numeros de la facture</label>
+                                    <label for="inputEmail4">Numéro de la facture</label>
                                     <input  name="invoice_number" type="text"
                                         class="form-control "
                                         value="{{ $resum->operation2->invoice->invoice_number }}" placeholder="" required>
@@ -79,7 +79,7 @@
 
 
                                 <div class="form-group col-md-4">
-                                    <label>Montant réelle de la facture</label>
+                                    <label>Montant réel de la facture</label>
                                     <div class="input-group">
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">

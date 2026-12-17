@@ -168,7 +168,7 @@
                         <li class="menu-header">Menu principal</li>
                         <li class="dropdown">
 
-                            <a href="{{ url('/lunchpade') }}" class="nav-link"><i
+                            <a href="{{ route('lunchepade') }}" class="nav-link"><i
                                     data-feather="home"></i><span>Launchpad</span></a>
 
 
@@ -320,7 +320,7 @@
 
                                     <li class="{{ Request::is('delete_user_liste') ? 'active' : '' }}"><a
                                             class="nav-link " href="{{ route('delete_user_liste') }}">Utilisateurs
-                                            suprimés
+                                            supprimés
                                         </a></li>
 
 

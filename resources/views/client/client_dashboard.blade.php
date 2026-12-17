@@ -15,7 +15,7 @@
                     <div class="card-icon card-icon-large"><i class="fa fa-award"></i></div>
                     <div class="card-content">
                         <h4 class="card-title">Solde Tontine</h4>
-                        <span>{{ $tontine_acutelle }} Fr cfa</span>
+                        <span>{{ $tontine_actuelle }} FCFA</span>
 
                     </div>
                 </div>
@@ -27,7 +27,7 @@
                     <div class="card-icon card-icon-large"><i class="fa fa-briefcase"></i></div>
                     <div class="card-content">
                         <h4 class="card-title">Solde Epargne</h4>
-                        <span> {{$epargne_acutelle}}Fr cfa </span>
+                        <span> {{$epargne_actuelle}} FCFA </span>
 
 
 
@@ -41,7 +41,7 @@
                     <div class="card-icon card-icon-large"><i class="fa fa-globe"></i></div>
                     <div class="card-content">
                         <h4 class="card-title">Solde retiré</h4>
-                        <span>{{$solde_sortie}}Fr cfa</span>
+                        <span>{{$solde_sortie}} FCFA</span>
 
 
 
@@ -55,7 +55,7 @@
                     <div class="card-icon card-icon-large"><i class="fa fa-money-bill-alt"></i></div>
                     <div class="card-content">
                         <h4 class="card-title">Solde </h4>
-                        <span>{{$solde_total_acutelle}}Fr cfa</span>
+                        <span>{{$solde_total_actuelle}} FCFA</span>
 
 
 

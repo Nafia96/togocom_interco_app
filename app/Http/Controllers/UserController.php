@@ -134,7 +134,7 @@ class UserController extends Controller
             ]);
 
         Journal::create([
-            'action' => "Mise à jours de l\'user  " . $data['last_name'].''.$data['first_name']  ,
+            'action' => "Mise à jour de l'utilisateur " . $data['last_name'] . ' ' . $data['first_name'],
             'user_id' => session('id'),
         ]);
 

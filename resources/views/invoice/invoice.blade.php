@@ -39,13 +39,13 @@
                                     @if ($operation->operation_type == '1')
                                         <strong style="font-size: 20px;"> FACTURE TOGO TELECOM </strong>
                                         <br>
-                                        FACTURE DE TRACFIC
+                                        FACTURE DE TRAFIC
                                     @endif
 
                                     @if ($operation->operation_type == '2')
                                         <strong style="font-size: 20px;"> FACTURE {{ $operation->operator->name }} </strong>
                                         <br>
-                                        FACTURE DE TRACFIC
+                                        FACTURE DE TRAFIC
                                     @endif
 
                                     @if ($operation->operation_type == '3')
@@ -65,7 +65,7 @@
                                         <strong>N° FACTURE:</strong> {{ $operation->invoice->invoice_number }}
                                     </div>
                                     <div class="col-3">
-                                        <strong>PERIODE:</strong> {{ periodePrint($operation->invoice->period) }}
+                                        <strong>PÉRIODE :</strong> {{ periodePrint($operation->invoice->period) }}
                                     </div>
                                     <div class="col-4">
                                         <strong>DATE FACTURE:</strong> {{ $operation->invoice->invoice_date }}
@@ -80,7 +80,7 @@
                                         <strong>N° FACTURE:</strong> -----
                                     </div>
                                     <div class="col-3">
-                                        <strong>PERIODE:</strong> -----
+                                        <strong>PÉRIODE :</strong> -----
                                     </div>
                                     <div class="col-5">
                                         <strong>DATE DE VALEUR:</strong> {{ $operation->invoice->invoice_date }}

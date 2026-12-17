@@ -113,6 +113,41 @@ class NationalDirectionTest extends TestCase
         ]);
     }
 
+    public function test_national_home_displays_measure_counts_by_operator()
+    {
+        $this->withoutMiddleware();
+        session(['id' => 1]);
+        $currentYear = date('Y');
+
+        Measure::create(['period' => $currentYear . '-01', 'direction' => 'TGT->TGC', 'traffic_validated' => 100]);
+        Measure::create(['period' => $currentYear . '-02', 'direction' => 'TGT_MAT']);
+        Measure::create(['period' => $currentYear . '-01', 'direction' => 'TGC->TGT']);
+        Measure::create(['period' => $currentYear . '-01', 'direction' => 'MAT->TGC']);
+
+        $this->get(route('national'))
+            ->assertOk()
+            ->assertViewHas('measureCounts', function ($measureCounts) {
+                return $measureCounts === [
+                    'tgt' => 2,
+                    'tgc' => 1,
+                    'mat' => 1,
+                ];
+            })
+            ->assertViewHas('monthlyMeasureCounts', function ($monthlyMeasureCounts) {
+                return $monthlyMeasureCounts['tgt'][0] === 1
+                    && $monthlyMeasureCounts['tgt'][1] === 1
+                    && $monthlyMeasureCounts['tgc'][0] === 1
+                    && $monthlyMeasureCounts['mat'][0] === 1;
+            })
+            ->assertViewHas('pendingMeasureCounts', function ($pendingMeasureCounts) {
+                return $pendingMeasureCounts === [
+                    'tgt' => 1,
+                    'tgc' => 1,
+                    'mat' => 1,
+                ];
+            });
+    }
+
     public function test_legacy_direction_variants_are_treated_as_same_direction()
     {
         $this->withoutMiddleware();

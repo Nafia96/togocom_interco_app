@@ -49,7 +49,7 @@ class HomeController extends Controller
                             return redirect('lunchpadb');
                         } else {
 
-                            return redirect('lunchpade');
+                            return redirect('launchpad');
                         }
                     } else {
 

@@ -1,6 +1,6 @@
 @extends('template.principal_tamplate2')
 
-@section('title', 'lunchpade')
+@section('title', 'Launchpad')
 
 @section('content')
 
@@ -19,7 +19,7 @@
                 </div>
                 <div class="row ">
 
-                    <a class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12" href="{{ url('/interco_details') }}">
+                    <a class="col-xl-4 col-lg-12 col-md-12 col-sm-12 col-xs-12" href="{{ url('/interco_details') }}">
 
                         <div>
                             <div class="card" style="background-color: #133272;">
@@ -29,9 +29,8 @@
                                             <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 pr-0 pt-3">
                                                 <div class="card-content">
 
-                                                    <p class="mb-0"><span class="col-orange"></span> Interconnexions
-                                                    </p>
-                                                    <h5 class="font-15" style="color:#16346d;"> INTERNATIONALES</h5>
+                                                    <p class="mb-0"><span class="col-orange"></span> Interconnexions</p>
+                                                    <h5 class="font-15" style="color:#16346d;">INTERNATIONALES</h5>
 
                                                 </div>
                                             </div>
@@ -49,9 +48,31 @@
 
                     </a>
 
+                    <a class="col-xl-4 col-lg-12 col-md-12 col-sm-12 col-xs-12" href="{{ url('/national') }}">
+                        <div>
+                            <div class="card" style="background-color: #133272;">
+                                <div class="card-statistic-4">
+                                    <div class="align-items-center justify-content-between">
+                                        <div class="row ">
+                                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 pr-0 pt-3">
+                                                <div class="card-content">
+                                                    <p class="mb-0" style="color:#ffd100;">Interconnexions</p>
+                                                    <h5 class="font-15" style="color:#ffd100;">NATIONALES</h5>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 pl-0">
+                                                <div class="banner-img">
+                                                    <img src="{{ asset('assets/img/banner/3.png')}}" alt="">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
 
-
-                    <a class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12" href="{{ url('/roaming') }}">
+                    <a class="col-xl-4 col-lg-12 col-md-12 col-sm-12 col-xs-12" href="{{ url('/roaming') }}">
                         <div class="card">
                             <div class="card-statistic-4">
                                 <div class="align-items-center justify-content-between">

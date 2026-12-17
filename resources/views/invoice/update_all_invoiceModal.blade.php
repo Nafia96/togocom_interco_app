@@ -40,7 +40,7 @@
                             <div class="form-row">
 
                                 <div class="form-group col-md-4">
-                                    <label>Periode de facturation:</label>
+                                    <label>Période de facturation :</label>
                                     <input  class="form-control" type="month" id="start" name="period"
                                         min="2020-01" value="{{ $operation->invoice->period }}" />
                                 </div>
@@ -48,14 +48,14 @@
 
 
                                 <div class="form-group col-md-4">
-                                    <label>Date facturé :</label>
+                                    <label>Date de facturation :</label>
                                     <input  name="invoice_date" value="{{ $operation->invoice->invoice_date }}"
                                         type="text" class="form-control datepicker">
                                 </div>
 
 
                                 <div class="form-group col-md-4">
-                                    <label for="inputEmail4">Numeros de la facture</label>
+                                    <label for="inputEmail4">Numéro de la facture</label>
                                     <input  name="invoice_number" type="text" class="form-control "
                                         value="{{ $operation->invoice->invoice_number }}" placeholder="" required>
 
@@ -84,7 +84,7 @@
 
 
                                 <div class="form-group col-md-4">
-                                    <label>Montant réelle de la facture</label>
+                                    <label>Montant réel de la facture</label>
                                     <div class="input-group">
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">

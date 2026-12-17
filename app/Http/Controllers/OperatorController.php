@@ -341,7 +341,7 @@ class OperatorController extends Controller
         ]);
 
         Journal::create([
-            'action' => "Mise à jours de l\'operator  " . $data['name'],
+            'action' => "Mise à jour de l'opérateur " . $data['name'],
             'user_id' => session('id'),
         ]);
 
@@ -386,7 +386,7 @@ class OperatorController extends Controller
         ]);
 
         Journal::create([
-            'action' => "Mise à jours des paramètres  " . $data['name'],
+            'action' => "Mise à jour des paramètres " . $data['name'],
             'user_id' => session('id'),
         ]);
 

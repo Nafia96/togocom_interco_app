@@ -101,7 +101,7 @@
                             <th class="recherche">1 SMS</th>
                             <th class="recherche">10 Ko</th>
                             <th class="recherche">Type</th>
-                            <th class="recherche">Mise à jours</th>
+                            <th class="recherche">Mise à jour</th>
                             <th>Action</th>
                         </tr>
                     </thead>

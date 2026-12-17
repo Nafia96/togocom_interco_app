@@ -262,7 +262,7 @@ class ClientController extends Controller
         }
 
         Journal::create([
-            'action' => "Mise à jours de du client  " . $data['first_name'],
+            'action' => "Mise à jour du client " . $data['first_name'],
             'user_id' => session('id'),
         ]);
 
@@ -335,36 +335,36 @@ class ClientController extends Controller
         $mes_comptes = Comptes::where(['id_agence' => $id_agence, 'is_delete' => 0])->get();
         $agence = Agence::where(['id' => $id_agence])->first();
 
-        $solde_total_acutelle = Operation::where(['id_client'=> $id_client,'is_delete'=> 0])->sum('entre');
+        $solde_total_actuelle = Operation::where(['id_client'=> $id_client,'is_delete'=> 0])->sum('entre');
         $solde_total_sortie= Operation::where(['id_client'=> $id_client,'is_delete'=> 0])->sum('sortie');
         $solde_total_bene_tont= Operation::where(['id_client'=> $id_client,'type_operation'=> 'tontine','is_delete'=> 0])->sum('benefice');
         $solde_total_bene_epar= Operation::where(['id_client'=> $id_client,'type_operation'=> 'epargne','is_delete'=> 0])->sum('benefice');
         $solde_total_bene_new_epar= Operation::where(['id_client'=> $id_client,'type_operation'=> 'new','is_delete'=> 0])->sum('benefice');
         $solde_total_bene_cotisation= Operation::where(['id_client'=> $id_client,'type_operation'=> 'cotisation','is_delete'=> 0])->sum('benefice');
         $solde_total_carnet= Operation::where(['id_client'=> $id_client,'type_operation'=> 'carnet','is_delete'=> 0])->sum('entre');
-        $solde_total_acutelle -=$solde_total_sortie;
-        $solde_total_acutelle -=$solde_total_bene_tont;
-        $solde_total_acutelle -=$solde_total_bene_epar;
-        $solde_total_acutelle -=$solde_total_bene_cotisation;
-        $solde_total_acutelle -=$solde_total_carnet;
-        $solde_total_acutelle -=$solde_total_bene_new_epar;
+        $solde_total_actuelle -=$solde_total_sortie;
+        $solde_total_actuelle -=$solde_total_bene_tont;
+        $solde_total_actuelle -=$solde_total_bene_epar;
+        $solde_total_actuelle -=$solde_total_bene_cotisation;
+        $solde_total_actuelle -=$solde_total_carnet;
+        $solde_total_actuelle -=$solde_total_bene_new_epar;
 
-        $epargne_acutelle = Operation::where(['id_client'=> $id_client,'is_delete'=> 0,'type_compte'=>'epargne','type_operation'=>'depot'])->sum('entre');
-        $epargne_acutelle_new = Operation::where(['id_client'=> $id_client,'is_delete'=> 0,'type_compte'=>'epargne','type_operation'=>'new'])->sum('entre');
-        $epargne_acutelle_bene = Operation::where(['id_client'=> $id_client,'is_delete'=> 0,'type_operation'=>'new'])->sum('benefice');
+        $epargne_actuelle = Operation::where(['id_client'=> $id_client,'is_delete'=> 0,'type_compte'=>'epargne','type_operation'=>'depot'])->sum('entre');
+        $epargne_actuelle_new = Operation::where(['id_client'=> $id_client,'is_delete'=> 0,'type_compte'=>'epargne','type_operation'=>'new'])->sum('entre');
+        $epargne_actuelle_bene = Operation::where(['id_client'=> $id_client,'is_delete'=> 0,'type_operation'=>'new'])->sum('benefice');
         $epargne_sortie = Operation::where(['id_client'=> $id_client,'is_delete'=> 0,'type_compte'=>'epargne'])->sum('sortie');
-        $epargne_acutelle += $epargne_acutelle_new;
-        $epargne_acutelle -= $epargne_sortie;
-        $epargne_acutelle -= $solde_total_bene_epar;
-        $epargne_acutelle -= $epargne_acutelle_bene;
+        $epargne_actuelle += $epargne_actuelle_new;
+        $epargne_actuelle -= $epargne_sortie;
+        $epargne_actuelle -= $solde_total_bene_epar;
+        $epargne_actuelle -= $epargne_actuelle_bene;
 
 
-        $tontine_acutelle = Operation::where(['id_client'=> $id_client,'is_delete'=> 0,'type_compte'=>'tontine','type_operation'=>'cotisation'])->sum('entre');
+        $tontine_actuelle = Operation::where(['id_client'=> $id_client,'is_delete'=> 0,'type_compte'=>'tontine','type_operation'=>'cotisation'])->sum('entre');
         $tontine_sortie= Operation::where(['id_client'=> $id_client,'is_delete'=> 0,'type_compte'=>'tontine'])->sum('sortie');
         //$tontine_bene= Operation::where(['id_client'=> $id_client,'is_delete'=> 0,'type_compte'=>'tontine'])->sum('benefice');
-        $tontine_acutelle -= $tontine_sortie;
-        $tontine_acutelle -= $solde_total_bene_tont;
-        $tontine_acutelle -= $solde_total_bene_cotisation;
+        $tontine_actuelle -= $tontine_sortie;
+        $tontine_actuelle -= $solde_total_bene_tont;
+        $tontine_actuelle -= $solde_total_bene_cotisation;
 
 
         $solde_sortie = Operation::where(['id_client'=> $id_client,'is_delete'=>0, 'type_operation' => 'retrait' ] )->sum('sortie');
@@ -382,7 +382,7 @@ class ClientController extends Controller
 
 
 
-        return view('client.client_dashboard', compact('epargne_acutelle','tontine_acutelle',   'mes_operations','user','client','id_agence','monAgents','solde_total_acutelle','solde_sortie'));
+        return view('client.client_dashboard', compact('epargne_actuelle','tontine_actuelle',   'mes_operations','user','client','id_agence','monAgents','solde_total_actuelle','solde_sortie'));
 
 
     }

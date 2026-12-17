@@ -210,7 +210,7 @@ Route::middleware([NotConnected::class])->group(function () {
         Route::get('cancel_operation/{id_operation}', [OperationController::class, 'cancel_operation'])->name('cancel_operation');
         Route::get('receivable_debt/{id_operator}', [OperationController::class, 'receivable_debt'])->name('receivable_debt');
 
-        // Teléhargement des factures
+        // Téléchargement des factures
         Route::get('downloadinvoice/{year}/{month}/{operatorId}', [OperationController::class, 'downloadInvoice'])->name('downloadinvoice');
 
 
@@ -220,7 +220,8 @@ Route::middleware([NotConnected::class])->group(function () {
         Route::get('sta_dashboard', [StaController::class, 'sta_dashboard'])->name('sta_dashboard');
 
 
-        Route::match(['get', 'post'], 'lunchpade', 'App\Http\Controllers\HomeController@lunchpade')->name('lunchepade');
+        Route::match(['get', 'post'], 'launchpad', 'App\Http\Controllers\HomeController@lunchpade')->name('lunchepade');
+        Route::match(['get', 'post'], 'lunchpade', 'App\Http\Controllers\HomeController@lunchpade');
     });
     //Les pages pour les gars de BI
     Route::match(['get', 'post'], 'lunchpadb', 'App\Http\Controllers\HomeController@lunchpadb')->name('lunchepadb');

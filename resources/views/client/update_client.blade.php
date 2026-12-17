@@ -1,11 +1,11 @@
 @extends('template.principal_tamplate')
-@section('title', "Mise à jours des informations du client")
+@section('title', "Mise à jour des informations du client")
 
 @section('breadcrumb')
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Mise à jours des informations du client</li>
+            <li class="breadcrumb-item active" aria-current="page">Mise à jour des informations du client</li>
         </ol>
     </nav>
 @stop

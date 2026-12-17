@@ -799,7 +799,7 @@ class OperationController extends Controller
         }
 
         Journal::create([
-            'action' => "Anullation de l'opperation du facture N° " . $operation->invoice->invoice_number . " pour l'opérateur " . $operation->operator->name . " d'un montant de " . $operation->amount . $operation->operator->currency,
+            'action' => "Annulation de l'opération de la facture N° " . $operation->invoice->invoice_number . " pour l'opérateur " . $operation->operator->name . " d'un montant de " . $operation->amount . $operation->operator->currency,
             'user_id' => session('id'),
         ]);
 
@@ -920,7 +920,7 @@ class OperationController extends Controller
         ]);
 
         Journal::create([
-            'action' => "Mise à jours de la facture (Estimé) N° " . $invoice->invoice_number . " de l'opérateur " . $operator->name . " à TOGOCOM qui était estimé à : " . $invoice->debt . $operator->currency . "  est changer par : " . $data['amount'] . $operator->currency,
+            'action' => "Mise à jour de la facture estimée N° " . $invoice->invoice_number . " de l'opérateur " . $operator->name . " à TOGOCOM. Montant estimé : " . $invoice->debt . $operator->currency . " ; nouveau montant : " . $data['amount'] . $operator->currency,
             'user_id' => session('id'),
         ]);
 
@@ -1251,7 +1251,7 @@ class OperationController extends Controller
         }
 
         Journal::create([
-            'action' => "Mise à jours de la facture N° " . $invoice->invoice_number,
+            'action' => "Mise à jour de la facture N° " . $invoice->invoice_number,
             'user_id' => session('id'),
         ]);
 
@@ -1310,7 +1310,7 @@ class OperationController extends Controller
             'user_id' => session('id'),
         ]);
 
-        return redirect()->back()->with('flash_message_success', 'Contestation ajouté avec avec succès!');
+        return redirect()->back()->with('flash_message_success', 'Contestation ajoutée avec succès !');
     }
 
     // Ajout d'une note de credit
@@ -1797,7 +1797,7 @@ class OperationController extends Controller
             ]);
         }
 
-        return redirect()->route('ope_dashboard', ['id' => $operator->id])->with('flash_message_success', 'Note de crédit ajouté avec avec succès!');
+        return redirect()->route('ope_dashboard', ['id' => $operator->id])->with('flash_message_success', 'Note de crédit ajoutée avec succès !');
     }
 
     public function add_settlement(Request $request)
