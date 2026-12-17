@@ -4,25 +4,53 @@
 
 @section('content')
     <style>
+        .main-content.main-content-launchpad {
+            padding: 0;
+            background: #f5f7fb !important;
+        }
+
+        .main-footer.main-footer-launchpad {
+            margin-top: 2rem;
+            padding: 1rem clamp(1rem, 3vw, 2.5rem);
+            color: #fff;
+            background: linear-gradient(110deg, #133272 0%, #1c4385 100%) !important;
+            border-top: 4px solid #ffd100;
+            box-shadow: 0 -6px 20px rgba(19, 50, 114, .08);
+        }
+
+        .main-footer-launchpad .simple-footer {
+            margin: 0;
+        }
+
+        .main-footer-launchpad .simple-footer a {
+            color: #ffd100 !important;
+            font-size: .75rem;
+            letter-spacing: .06em;
+        }
+
         .launchpad-page {
+            box-sizing: border-box;
             width: min(100%, 1500px);
             margin: 0 auto;
-            padding: clamp(1rem, 3vw, 2.5rem);
+            padding: 0 clamp(1rem, 3vw, 2.5rem) 2.5rem;
         }
 
         .launchpad-hero {
+            position: sticky;
+            top: 0;
+            z-index: 890;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 2rem;
-            margin-bottom: clamp(2rem, 4vw, 3rem);
-            padding: clamp(1.5rem, 4vw, 3rem);
+            margin-bottom: clamp(1rem, 2vw, 1.5rem);
+            padding: .8rem clamp(1rem, 2.5vw, 1.8rem);
             overflow: hidden;
             color: #fff;
             background: linear-gradient(120deg, #133272 0%, #1c4385 100%);
-            border-bottom: 6px solid #ffd100;
-            border-radius: 1.25rem;
-            box-shadow: 0 14px 34px rgba(19, 50, 114, .18);
+            border-bottom: 4px solid #ffd100;
+            border-radius: 0 0 1rem 1rem;
+            box-shadow: 0 8px 22px rgba(19, 50, 114, .14);
         }
 
         .launchpad-hero-copy {
@@ -33,7 +61,7 @@
             display: inline-flex;
             align-items: center;
             gap: .55rem;
-            margin-bottom: .85rem;
+            margin-bottom: .35rem;
             color: #ffd100;
             font-size: .78rem;
             font-weight: 700;
@@ -42,32 +70,24 @@
         }
 
         .launchpad-hero h1 {
-            margin: 0 0 .75rem;
+            margin: 0;
             color: #fff;
-            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-size: clamp(1.4rem, 2.5vw, 2rem);
             font-weight: 750;
             line-height: 1.12;
         }
 
-        .launchpad-hero-description {
-            max-width: 620px;
-            margin: 0;
-            color: rgba(255, 255, 255, .82);
-            font-size: clamp(.95rem, 1.5vw, 1.08rem);
-            line-height: 1.65;
-        }
-
         .launchpad-logo-frame {
             display: grid;
-            width: clamp(7rem, 15vw, 10.5rem);
-            height: clamp(7rem, 15vw, 10.5rem);
+            width: clamp(4rem, 7vw, 5rem);
+            height: clamp(4rem, 7vw, 5rem);
             flex: 0 0 auto;
             place-items: center;
-            padding: .8rem;
+            padding: .45rem;
             background: #fff;
-            border: 4px solid #ffd100;
-            border-radius: 1.5rem;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, .14);
+            border: 3px solid #ffd100;
+            border-radius: 1rem;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, .14);
         }
 
         .launchpad-logo {
@@ -75,6 +95,33 @@
             width: 100%;
             height: 100%;
             object-fit: contain;
+        }
+
+        .launchpad-logout {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            padding: .65rem .9rem;
+            color: #133272 !important;
+            background: #ffd100;
+            border: 1px solid #ffd100;
+            border-radius: .65rem;
+            font-size: .85rem;
+            font-weight: 700;
+            text-decoration: none !important;
+            white-space: nowrap;
+            transition: background .18s ease, transform .18s ease;
+        }
+
+        .launchpad-logout:hover,
+        .launchpad-logout:focus-visible {
+            color: #133272 !important;
+            background: #ffe15a;
+            border-color: #ffe15a;
+            transform: translateY(-1px);
+            outline: 2px solid rgba(255, 209, 0, .35);
+            outline-offset: 3px;
         }
 
         .launchpad-section-heading {
@@ -92,49 +139,69 @@
             font-weight: 700;
         }
 
-        .launchpad-section-heading p {
-            margin: 0;
-            color: #6b7890;
-            font-size: .93rem;
+        .launchpad-section-heading h2::after {
+            display: block;
+            width: 2.4rem;
+            height: 3px;
+            margin-top: .45rem;
+            background: #ffd100;
+            border-radius: 999px;
+            content: "";
         }
 
         .launchpad-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 1.1rem;
         }
 
         .launchpad-card {
             --launchpad-accent: #133272;
+            --launchpad-glow: rgba(19, 50, 114, .08);
+            --launchpad-surface: #f8faff;
+            --launchpad-icon-bg: #133272;
+            --launchpad-icon-color: #ffd100;
+            --launchpad-category-bg: #edf2fb;
             position: relative;
             display: flex;
             min-width: 0;
-            min-height: 245px;
+            min-height: 200px;
             flex-direction: column;
-            padding: 1.35rem;
+            padding: 1.15rem;
             overflow: hidden;
             color: #25334b;
             text-decoration: none !important;
-            background: #fff;
-            border: 1px solid #e7ebf2;
+            background: radial-gradient(circle at 100% 0, var(--launchpad-glow), transparent 42%),
+                linear-gradient(145deg, #fff 20%, var(--launchpad-surface) 100%);
+            border: 1px solid rgba(19, 50, 114, .12);
             border-top: 4px solid var(--launchpad-accent);
             border-radius: 1rem;
             box-shadow: 0 6px 20px rgba(22, 43, 82, .06);
-            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background-color .2s ease;
         }
 
         .launchpad-card:hover,
         .launchpad-card:focus-visible {
             color: #25334b;
             transform: translateY(-5px);
-            border-color: #d7dfed;
-            box-shadow: 0 14px 30px rgba(19, 50, 114, .13);
+            border-color: rgba(19, 50, 114, .2);
+            border-top-color: var(--launchpad-accent);
+            box-shadow: 0 14px 30px rgba(19, 50, 114, .14), 0 4px 0 rgba(255, 209, 0, .35);
             outline: none;
         }
 
-        .launchpad-card--national,
-        .launchpad-card--billing {
-            --launchpad-accent: #d7ad00;
+        .launchpad-card:focus-visible {
+            outline: 3px solid #ffd100;
+            outline-offset: 3px;
+        }
+
+        .launchpad-card--gold {
+            --launchpad-accent: #ffd100;
+            --launchpad-glow: rgba(255, 209, 0, .18);
+            --launchpad-surface: #fffdf3;
+            --launchpad-icon-bg: #ffd100;
+            --launchpad-icon-color: #133272;
+            --launchpad-category-bg: #fff5c7;
         }
 
         .launchpad-card-top {
@@ -142,7 +209,7 @@
             align-items: center;
             justify-content: space-between;
             gap: .75rem;
-            margin-bottom: 1.35rem;
+            margin-bottom: 1rem;
         }
 
         .launchpad-card-icon {
@@ -151,22 +218,20 @@
             height: 3.25rem;
             flex: 0 0 3.25rem;
             place-items: center;
-            color: #133272;
-            background: #fff5c7;
+            color: var(--launchpad-icon-color);
+            background: var(--launchpad-icon-bg);
             border-radius: 1rem;
             font-size: 1.25rem;
-        }
-
-        .launchpad-card--national .launchpad-card-icon,
-        .launchpad-card--billing .launchpad-card-icon {
-            color: #133272;
-            background: #fff1a8;
+            box-shadow: 0 5px 12px rgba(19, 50, 114, .12);
         }
 
         .launchpad-card-category {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
             padding: .38rem .65rem;
             color: #133272;
-            background: #edf2fb;
+            background: var(--launchpad-category-bg);
             border-radius: 999px;
             font-size: .68rem;
             font-weight: 700;
@@ -174,9 +239,13 @@
             text-transform: uppercase;
         }
 
-        .launchpad-card--national .launchpad-card-category,
-        .launchpad-card--billing .launchpad-card-category {
-            background: #fff5c7;
+        .launchpad-card-category::before {
+            width: .38rem;
+            height: .38rem;
+            flex: 0 0 .38rem;
+            background: var(--launchpad-accent);
+            border-radius: 50%;
+            content: "";
         }
 
         .launchpad-card h3 {
@@ -187,13 +256,6 @@
             line-height: 1.35;
         }
 
-        .launchpad-card-description {
-            margin: 0 0 1.25rem;
-            color: #6b7890;
-            font-size: .9rem;
-            line-height: 1.55;
-        }
-
         .launchpad-card-footer {
             display: flex;
             align-items: center;
@@ -201,7 +263,7 @@
             gap: .75rem;
             margin-top: auto;
             padding-top: .9rem;
-            border-top: 1px solid #edf0f5;
+            border-top: 1px solid rgba(19, 50, 114, .1);
         }
 
         .launchpad-card-meta {
@@ -220,8 +282,8 @@
             height: 2rem;
             flex: 0 0 2rem;
             place-items: center;
-            color: #133272;
-            background: #fff5c7;
+            color: #ffd100;
+            background: #133272;
             border-radius: 50%;
             transition: transform .2s ease, background .2s ease;
         }
@@ -230,38 +292,54 @@
         .launchpad-card:focus-visible .launchpad-card-arrow {
             transform: translateX(3px);
             background: #ffd100;
+            color: #133272;
+        }
+
+        @media (max-width: 900px) {
+            .launchpad-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         @media (max-width: 575.98px) {
             .launchpad-page {
-                padding: 1rem;
+                padding: 0 .75rem 1.5rem;
             }
 
             .launchpad-hero {
-                align-items: flex-start;
-                gap: 1rem;
-                padding: 1.35rem;
-                border-radius: 1rem;
+                gap: .6rem;
+                padding: .7rem .85rem;
+                border-radius: 0 0 .75rem .75rem;
             }
 
             .launchpad-logo-frame {
-                width: 4.5rem;
-                height: 4.5rem;
-                padding: .35rem;
-                border-width: 3px;
-                border-radius: .9rem;
+                width: 3.25rem;
+                height: 3.25rem;
+                padding: .25rem;
+                border-width: 2px;
+                border-radius: .7rem;
             }
 
-            .launchpad-hero-description {
-                font-size: .9rem;
+            .launchpad-logout {
+                padding: .5rem .6rem;
+                font-size: .76rem;
             }
 
             .launchpad-section-heading {
                 align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .launchpad-section-heading .launchpad-logout {
+                align-self: flex-end;
+            }
+
+            .launchpad-grid {
+                grid-template-columns: 1fr;
             }
 
             .launchpad-card {
-                min-height: 220px;
+                min-height: 185px;
             }
         }
 
@@ -283,12 +361,9 @@
             <div class="launchpad-hero-copy">
                 <div class="launchpad-eyebrow">
                     <i class="fas fa-network-wired" aria-hidden="true"></i>
-                    <span>Plateforme YAS · Interconnexion</span>
+                    <span>Plateforme YAS · Interconnexion &amp; Roaming</span>
                 </div>
-                <h1>Bienvenue sur votre espace de pilotage</h1>
-                <p class="launchpad-hero-description">
-                    Retrouvez en un seul endroit les outils de suivi des interconnexions, de facturation et des services roaming.
-                </p>
+                <h1>Bienvenue sur le Launchpad</h1>
             </div>
             <div class="launchpad-logo-frame">
                 <img class="launchpad-logo" src="{{ asset('assets/img/logo.png') }}" alt="Logo YAS">
@@ -297,10 +372,11 @@
 
         <section aria-labelledby="launchpad-spaces-title">
             <div class="launchpad-section-heading">
-                <div>
-                    <h2 id="launchpad-spaces-title">Vos espaces de travail</h2>
-                    <p>Sélectionnez un espace pour accéder à ses tableaux et fonctionnalités.</p>
-                </div>
+                <h2 id="launchpad-spaces-title">Vos espaces de travail</h2>
+                <a class="launchpad-logout" href="{{ url('/logout') }}" aria-label="Déconnexion">
+                    <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                    <span>Déconnexion</span>
+                </a>
             </div>
 
             <div class="launchpad-grid">
@@ -310,46 +386,42 @@
                         <span class="launchpad-card-category">International</span>
                     </div>
                     <h3>Interconnexions internationales</h3>
-                    <p class="launchpad-card-description">Consultez les activités et le suivi des opérateurs internationaux.</p>
                     <div class="launchpad-card-footer">
                         <span class="launchpad-card-meta"><strong>{{ number_format($operators, 0, ',', ' ') }}</strong> opérateurs</span>
                         <span class="launchpad-card-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
                     </div>
                 </a>
 
-                <a class="launchpad-card launchpad-card--national" href="{{ url('/national') }}">
+                <a class="launchpad-card launchpad-card--gold" href="{{ url('/national') }}">
                     <div class="launchpad-card-top">
                         <span class="launchpad-card-icon"><i class="fas fa-broadcast-tower" aria-hidden="true"></i></span>
                         <span class="launchpad-card-category">National</span>
                     </div>
                     <h3>Interconnexions nationales</h3>
-                    <p class="launchpad-card-description">Suivez les mesures de trafic entre Togotelecom, Togocel et Moov.</p>
                     <div class="launchpad-card-footer">
                         <span class="launchpad-card-meta"><strong>3</strong> opérateurs nationaux</span>
                         <span class="launchpad-card-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
                     </div>
                 </a>
 
-                <a class="launchpad-card launchpad-card--billing" href="{{ url('/billingp') }}">
+                <a class="launchpad-card" href="{{ url('/billingp') }}">
                     <div class="launchpad-card-top">
                         <span class="launchpad-card-icon"><i class="fas fa-file-invoice-dollar" aria-hidden="true"></i></span>
                         <span class="launchpad-card-category">Analyse & finances</span>
                     </div>
-                    <h3>Complétion et facturation</h3>
-                    <p class="launchpad-card-description">Accédez aux analyses de complétion et aux tableaux de facturation.</p>
+                    <h3>Completion &amp; Statistics</h3>
                     <div class="launchpad-card-footer">
                         <span class="launchpad-card-meta">Trafic · Factures · KPI</span>
                         <span class="launchpad-card-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
                     </div>
                 </a>
 
-                <a class="launchpad-card" href="{{ url('/roaming') }}">
+                <a class="launchpad-card launchpad-card--gold" href="{{ url('/roaming') }}">
                     <div class="launchpad-card-top">
                         <span class="launchpad-card-icon"><i class="fas fa-globe" aria-hidden="true"></i></span>
                         <span class="launchpad-card-category">Services</span>
                     </div>
                     <h3>Roaming</h3>
-                    <p class="launchpad-card-description">Consultez les services roaming et les informations liées aux partenaires.</p>
                     <div class="launchpad-card-footer">
                         <span class="launchpad-card-meta">Services internationaux</span>
                         <span class="launchpad-card-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
@@ -362,7 +434,6 @@
                         <span class="launchpad-card-category">Pilotage</span>
                     </div>
                     <h3>Coûts et suivi opérationnel</h3>
-                    <p class="launchpad-card-description">Retrouvez les coûts transporteurs, les ouvertures roaming et les SIM de test.</p>
                     <div class="launchpad-card-footer">
                         <span class="launchpad-card-meta">Coûts · Ouvertures · SIM</span>
                         <span class="launchpad-card-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>

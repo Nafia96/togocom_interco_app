@@ -94,6 +94,11 @@
     <div id="app">
         <div class="main-wrapper main-wrapper-1">
 
+            @php
+                $isLaunchpad = request()->routeIs('lunchepade') || request()->is('lunchpade');
+            @endphp
+
+            @if (!$isLaunchpad)
             <nav style="margin-left:-250px; padding-left:-150px; background-color: #133272;"  class="navbar navbar-expand-lg main-navbar sticky">
                 <div class="form-inline mr-auto">
 
@@ -138,15 +143,16 @@
                     </li>
                 </ul>
             </nav>
+            @endif
 
             <!-- Main Content -->
-            <div class="main-content" style="background-color: rgb(255, 251, 251)">
+            <div class="main-content {{ $isLaunchpad ? 'main-content-launchpad' : '' }}" style="background-color: rgb(255, 251, 251)">
 
                         @yield('content')
 
 
             </div>
-            <footer class="main-footer" style="background-color: #133272;">
+            <footer class="main-footer {{ $isLaunchpad ? 'main-footer-launchpad' : '' }}" style="background-color: #133272;">
                 <div class="simple-footer" style="width: 100%; margin: auto !important;">
                     <a href="#"
                         style="color: #ffffff; font-weight: bold; text-align: center !important; margin: auto !important;">
